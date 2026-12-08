@@ -1,5 +1,9 @@
 function App() {
-  return <main />
+  return (
+    <main>
+      <header />
+    </main>
+  )
 }
 
 export default App
