@@ -1,7 +1,9 @@
 function App() {
   return (
     <main>
-      <header />
+      <header>
+        <span>ZF</span>
+      </header>
     </main>
   )
 }
