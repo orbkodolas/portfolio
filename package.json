@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "mkdir -p dist && cp index.html CNAME dist/",
+    "build": "mkdir -p dist && cp index.html 404.html CNAME dist/",
     "lint": "oxlint",
     "preview": "vite preview"
   },
