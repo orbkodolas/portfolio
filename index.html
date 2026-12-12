@@ -2407,8 +2407,14 @@
            …/portfolio, …/references, …/about, …/contact. */
         function basePath() {
           var parts = segments();
+          /* On a GitHub Pages project site the first segment is the
+             repository name (…github.io/portfolio/…), never a page,
+             even though it matches the home route name. Keep it as
+             the base so page URLs stay under the project. On the
+             custom domain the site lives at the root. */
+          var keep = window.location.hostname.slice(-10) === ".github.io" && parts.length ? 1 : 0;
           var last = parts[parts.length - 1];
-          if (last && (isRoute(last) || last.indexOf(".") !== -1)) parts.pop();
+          if (parts.length > keep && last && (isRoute(last) || last.indexOf(".") !== -1)) parts.pop();
           return "/" + (parts.length ? parts.join("/") + "/" : "");
         }
 
